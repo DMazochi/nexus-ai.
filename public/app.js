@@ -2,7 +2,7 @@ const chatForm = document.getElementById("chatForm");
 const messageInput = document.getElementById("messageInput");
 const messages = document.getElementById("messages");
 
-const SERVER_URL = "https://cautious-trout-9qwqrxjwpq527qp4-3000.app.github.dev";
+const SERVER_URL = "COLOQUE_AQUI_SUA_URL_DO_CODESPACES";
 
 chatForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -26,7 +26,8 @@ chatForm.addEventListener("submit", async (event) => {
 
     const data = await response.json();
 
-    loading.textContent = data.reply || data.error || "Sem resposta.";
+    loading.textContent =
+      data.reply || data.error || "Não recebi uma resposta.";
   } catch (error) {
     loading.textContent = "Não consegui conectar ao servidor.";
   }
