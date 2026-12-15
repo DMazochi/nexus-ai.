@@ -2,19 +2,34 @@ const chatForm = document.getElementById("chatForm");
 const messageInput = document.getElementById("messageInput");
 const messages = document.getElementById("messages");
 
-chatForm.addEventListener("submit", function(event) {
+const SERVER_URL = "https://cautious-trout-9qwqrxjwpq527qp4-3000.app.github.dev";
+
+chatForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const message = messageInput.value.trim();
-
   if (!message) return;
 
   addMessage(message, "user");
   messageInput.value = "";
 
-  setTimeout(() => {
-    addMessage("Olá! Sou o NEXUS AI. Em breve estarei conectado à inteligência artificial!", "ai");
-  }, 500);
+  const loading = addMessage("NEXUS AI está pensando...", "ai");
+
+  try {
+    const response = await fetch(`${SERVER_URL}/chat`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+
+    loading.textContent = data.reply || data.error || "Sem resposta.";
+  } catch (error) {
+    loading.textContent = "Não consegui conectar ao servidor.";
+  }
 });
 
 function addMessage(text, sender) {
@@ -25,9 +40,13 @@ function addMessage(text, sender) {
   message.style.margin = "10px";
   message.style.maxWidth = "80%";
   message.style.borderRadius = "12px";
-  message.style.background = sender === "user" ? "#34436b" : "#19243a";
-  message.style.alignSelf = sender === "user" ? "flex-end" : "flex-start";
+  message.style.background =
+    sender === "user" ? "#34436b" : "#19243a";
+  message.style.alignSelf =
+    sender === "user" ? "flex-end" : "flex-start";
 
   messages.appendChild(message);
   messages.scrollTop = messages.scrollHeight;
+
+  return message;
 }
