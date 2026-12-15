@@ -8,6 +8,19 @@ const app = express();
 app.use(cors({
   origin: "https://dmazochi.github.io"
 }));
+app.use((req, res, next) => {
+  if (req.method === "POST" && req.path === "/chat") {
+    const origin = req.headers.origin;
+
+    if (origin !== "https://dmazochi.github.io") {
+      return res.status(403).json({
+        error: "Acesso não autorizado."
+      });
+    }
+  }
+
+  next();
+}); 
 
 app.use(express.json({ limit: "10kb" }));
 
@@ -24,6 +37,14 @@ const limiteChat = rateLimit({
 });
 
 app.post("/chat", limiteChat, async (req, res) => {
+  if (
+    !process.env.NEXUS_ACCESS_PASSWORD ||
+    req.get("x-nexus-password") !== process.env.NEXUS_ACCESS_PASSWORD
+  ) {
+    return res.status(401).json({
+      error: "Senha de acesso incorreta."
+    });
+  }
   try {
     const { message } = req.body;
 
