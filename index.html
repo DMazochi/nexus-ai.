@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI</title>
+  <link rel="stylesheet" href="public/styles.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>NEXUS AI</h2>
+    <button type="button" onclick="location.reload()">
+      + Nova conversa
+    </button>
+  </aside>
+
+  <main class="main">
+
+    <section class="welcome">
+      <h1>NEXUS AI</h1>
+      <p>O futuro da inteligência artificial começa aqui.</p>
+      <p>Como posso ajudar você hoje?</p>
+    </section>
+
+    <section id="messages"
+      style="width:100%;max-width:750px;display:flex;
+      flex-direction:column;overflow-y:auto;">
+    </section>
+
+    <form id="chatForm">
+      <input
+        type="text"
+        id="messageInput"
+        placeholder="Pergunte alguma coisa..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Enviar</button>
+    </form>
+
+  </main>
+
+  <script src="public/app.js"></script>
+</body>
+</html>
