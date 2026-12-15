@@ -23,6 +23,19 @@ app.use((req, res, next) => {
 }); 
 
 app.use(express.json({ limit: "10kb" }));
+app.post("/login", (req, res) => {
+  const { password } = req.body;
+
+  if (!process.env.NEXUS_ACCESS_PASSWORD) {
+    return res.status(503).json({ error: "Login não configurado." });
+  }
+
+  if (password !== process.env.NEXUS_ACCESS_PASSWORD) {
+    return res.status(401).json({ error: "Senha incorreta." });
+  }
+
+  res.json({ success: true });
+});
 
 app.get("/", (req, res) => {
   res.send("NEXUS AI Server está funcionando!");

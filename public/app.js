@@ -51,3 +51,35 @@ function addMessage(text, sender) {
 
   return message;
 }
+const loginButton = document.getElementById("loginButton");
+const accessPassword = document.getElementById("accessPassword");
+const loginScreen = document.getElementById("loginScreen");
+const loginError = document.getElementById("loginError");
+
+loginButton.addEventListener("click", async () => {
+  loginError.textContent = "Verificando...";
+
+  try {
+    const response = await fetch(`${SERVER_URL}/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        password: accessPassword.value
+      })
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.success) {
+      loginScreen.style.display = "none";
+      document.getElementById("chatForm").style.display = "flex";
+      loginError.textContent = "";
+    } else {
+      loginError.textContent = data.error || "Não foi possível entrar.";
+    }
+  } catch (error) {
+    loginError.textContent = "Não consegui conectar ao servidor.";
+  }
+});
